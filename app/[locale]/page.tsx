@@ -30,7 +30,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const cats = doc.categories.filter((c) => c.active);
   const h = doc.hero;
   const waUrl = waLink(doc.settings.contact.whatsapp, t("wa.hello"));
-  const featured = doc.services.filter((s) => s.active && s.featured && cats.some((c) => c.id === s.categoryId)).slice(0, 6);
   const projects = doc.projects.filter((p) => p.active).slice(0, 3);
 
   return (
@@ -42,12 +41,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       />
 
       {/* Categorías */}
-      <section id="categorias" className="container-x pt-14 sm:pt-20">
+      <section id="categorias" className="container-x pt-16 sm:pt-24">
         <Reveal>
           <h2 className="text-center text-[clamp(1.9rem,4vw,2.9rem)] font-bold">{t("cats.title")}</h2>
           <div className="mx-auto mt-5 h-[3px] w-24 rounded bg-gradient-to-r from-accent to-cyan" />
         </Reveal>
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {cats.map((c, i) => (
             <Reveal as="li" key={c.id} delay={(i % 3) * 0.08}>
               <CategoryCard href={href(lang, `/servicios/${c.slug}`)} title={tx(c.title, lang)} summary={tx(c.summary, lang)}
@@ -58,7 +57,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* Pilares */}
-      <section className="container-x pt-20 sm:pt-28">
+      <section className="container-x pt-24 sm:pt-32">
         <Reveal><h2 className="text-center text-[clamp(1.6rem,3.2vw,2.3rem)] font-bold">{t("pillars.title")}</h2></Reveal>
         <ul className="mt-10 grid grid-cols-2 gap-y-8 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
           {doc.pillars.map((p, i) => (
@@ -71,30 +70,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </ul>
       </section>
 
-      {/* Servicios destacados */}
-      {featured.length > 0 && (
-        <section className="container-x pt-20 sm:pt-28">
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {featured.map((s) => {
-              const cat = cats.find((c) => c.id === s.categoryId)!;
-              return (
-                <li key={s.id}>
-                  <Link href={href(lang, `/servicios/${cat.slug}/${s.slug}`)} className="hairline group flex items-center justify-between gap-4 rounded-xl bg-white/[0.025] p-4 transition hover:bg-white/[0.05]">
-                    <span className="flex items-center gap-4">
-                      <span className="relative h-14 w-20 shrink-0 overflow-hidden rounded-lg"><Img src={s.image} sizes="80px" /></span>
-                      <span><span className="block text-xs text-white/50">{tx(cat.title, lang)}</span><span className="font-display font-semibold">{tx(s.title, lang)}</span></span>
-                    </span>
-                    <ArrowRight size={18} className="shrink-0 transition group-hover:translate-x-1 group-hover:text-cyan" />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      )}
-
       {/* Marca */}
-      <div className="pt-20 sm:pt-28">
+      <div className="pt-24 sm:pt-32">
         <Reveal>
           <BrandVideo eyebrow={doc.brand.eyebrow} title1={tx(doc.brand.title1, lang)} title2={tx(doc.brand.title2, lang)}
             subtitle={tx(doc.brand.subtitle, lang)} video={doc.brand.video} poster={doc.brand.poster} />

@@ -38,13 +38,13 @@ export function Hero({ eyebrow, lead, accent, text, primary, secondary, slides }
             <motion.div key={s.id} className="absolute inset-0 scale-[1.04]"
               initial={{ opacity: 0, scale: 1.1 }} animate={{ opacity: 1, scale: 1.04 }} exit={{ opacity: 0 }}
               transition={{ duration: reduce ? 0 : 1.4, ease: "easeOut" }}>
-              {s.video ? <Vid src={s.video} poster={s.image} /> : <Img src={s.image} alt={s.label} priority={i === 0} sizes="100vw" className="object-[70%_center]" />}
+              {s.video ? <Vid src={s.video} poster={s.image} /> : <Img src={s.image} alt={s.label} priority={i === 0} sizes="100vw" className="object-[70%_center] saturate-[.8] brightness-[.85] blur-[1.5px]" />}
             </motion.div>
           )}
         </AnimatePresence>
       </motion.div>
       {/* Legibilidad del texto sobre cualquier imagen/video */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,6,15,.94)_0%,rgba(5,6,15,.78)_34%,rgba(5,6,15,.2)_68%,rgba(5,6,15,.35)_100%)]" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,6,15,.96)_0%,rgba(5,6,15,.84)_36%,rgba(5,6,15,.45)_70%,rgba(5,6,15,.55)_100%)]" />
       <div className="absolute inset-0 -z-10 bg-[#05060f]/55 sm:hidden" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-bg to-transparent" />
       <div className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-bg/80 to-transparent" />
