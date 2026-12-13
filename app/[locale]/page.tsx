@@ -70,6 +70,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </ul>
       </section>
 
+      {/* Nosotros */}
+      <section id="nosotros" className="container-x grid items-center gap-12 pt-24 sm:pt-32 lg:grid-cols-2">
+        <Reveal>
+          <p className="mb-3 text-[0.68rem] tracking-[0.32em] text-white/60">{tx(doc.about.eyebrow, lang)}</p>
+          <h2 className="text-[clamp(1.9rem,4vw,2.9rem)] font-bold leading-[1.08]">{tx(doc.about.title, lang)}</h2>
+          <div className="mt-6 space-y-4 text-white/75">
+            {doc.about.paragraphs.map((p, i) => <p key={i}>{tx(p, lang)}</p>)}
+          </div>
+          <dl className="mt-8 flex gap-12">
+            {doc.about.stats.map((st) => (
+              <div key={st.id}><dt className="sr-only">{tx(st.label, lang)}</dt><dd className="font-display text-4xl font-bold text-gradient">{st.value}</dd>
+                <p className="mt-1 text-xs uppercase tracking-wider text-white/55">{tx(st.label, lang)}</p></div>
+            ))}
+          </dl>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="hairline relative aspect-[4/3] overflow-hidden rounded-2xl"><Img src={doc.about.image} alt="" sizes="(min-width:1024px) 50vw, 100vw" /></div>
+        </Reveal>
+      </section>
+
       {/* Marca */}
       <div className="pt-24 sm:pt-32">
         <Reveal>

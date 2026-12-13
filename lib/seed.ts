@@ -5,6 +5,7 @@ const l = (es: string, en: string): L => ({ es, en });
 /* ---------- Textos de interfaz (editables desde el panel) ---------- */
 export const defaultUi = {
   "nav.home": l("Inicio", "Home"),
+  "nav.about": l("Nosotros", "About us"),
   "nav.interactive": l("Interactive Games", "Interactive Games"),
   "nav.touch": l("Touch & Digital", "Touch & Digital"),
   "nav.entertainment": l("Entertainment", "Entertainment"),
@@ -127,7 +128,7 @@ const categories: Category[] = [
     id: "cat-interactive",
     slug: "interactive-games",
     icon: "gamepad",
-    image: "/placeholders/interactive.jpg",
+    image: "/photos/tiro-beisbol.jpg",
     title: l("Interactive Games", "Interactive Games"),
     summary: l(
       "Juegos con movimiento, sensores y mecánicas personalizadas para tu marca.",
@@ -144,7 +145,7 @@ const categories: Category[] = [
     id: "cat-touch",
     slug: "touch-experiences",
     icon: "touch",
-    image: "/placeholders/touch.jpg",
+    image: "/photos/dj-booth-touch.png",
     title: l("Touch Experiences", "Touch Experiences"),
     summary: l(
       "Tótems, pantallas y kioscos táctiles con interfaces y aplicaciones a la medida.",
@@ -161,7 +162,7 @@ const categories: Category[] = [
     id: "cat-digital",
     slug: "digital-experiences",
     icon: "image",
-    image: "/placeholders/digital.jpg",
+    image: "/photos/loteria-virtual.jpg",
     title: l("Digital Experiences", "Digital Experiences"),
     summary: l(
       "Experiencias digitales personalizadas que conectan a tus invitados con tu evento.",
@@ -178,7 +179,7 @@ const categories: Category[] = [
     id: "cat-simuladores",
     slug: "simuladores",
     icon: "wheel",
-    image: "/placeholders/simuladores.jpg",
+    image: "/photos/futbolito.jpg",
     title: l("Simuladores", "Simulators"),
     summary: l(
       "Simuladores de carreras, deportivos y de conducción para activaciones con adrenalina.",
@@ -195,7 +196,7 @@ const categories: Category[] = [
     id: "cat-entertainment",
     slug: "entertainment",
     icon: "coins",
-    image: "/placeholders/entertainment.jpg",
+    image: "/photos/casino.jpg",
     title: l("Entertainment", "Entertainment"),
     summary: l(
       "Casino Night, TV Shows, team building, juegos gigantes y eventos temáticos.",
@@ -212,7 +213,7 @@ const categories: Category[] = [
     id: "cat-production",
     slug: "event-production",
     icon: "layers",
-    image: "/placeholders/production.jpg",
+    image: "/photos/stands.jpg",
     title: l("Event Production", "Event Production"),
     summary: l(
       "Audio, video, iluminación, pantallas LED y producción integral de eventos.",
@@ -263,6 +264,7 @@ const rows: Record<string, Row[]> = {
     ["simuladores-deportivos", "Simuladores deportivos", "Sports simulators"],
     ["experiencias-de-conduccion", "Experiencias de conducción", "Driving experiences"],
     ["juegos-de-competencia", "Juegos de competencia", "Competition games"],
+    ["mesas-de-juego", "Mesas de juego y arcades", "Game tables & arcades"],
   ],
   "cat-entertainment": [
     ["casino-night", "Casino Night", "Casino Night"],
@@ -275,6 +277,9 @@ const rows: Record<string, Row[]> = {
     ["juegos-gigantes", "Juegos gigantes", "Giant games"],
     ["kermesses", "Kermesses", "Kermesses"],
     ["eventos-tematicos", "Eventos temáticos", "Themed events"],
+    ["eventos-virtuales", "Eventos virtuales", "Virtual events"],
+    ["juegos-inflables", "Juegos inflables", "Inflatable games"],
+    ["shows-y-performance", "Shows y performance", "Shows & performance"],
   ],
   "cat-production": [
     ["audio-profesional", "Audio profesional", "Professional audio"],
@@ -324,26 +329,51 @@ const customByCat = (catId: string): LList =>
     ? customization
     : { es: ["Logotipos", "Colores corporativos", "Contenido audiovisual", "Ambientación"], en: ["Logos", "Corporate colors", "Audiovisual content", "Ambience"] };
 
+
+/* Imágenes y resúmenes tomados del sitio actual de Producciones YL (produccionesyl.com) */
+const overrides: Record<string, { image?: string; gallery?: string[]; es?: string; en?: string }> = {
+  "totems-touch": { image: "/photos/dj-booth-touch.png", gallery: ["/photos/totem-touch.jpg"] },
+  "pantallas-tactiles": { image: "/photos/dj-booth-touch.png" },
+  "juegos-de-precision": { image: "/photos/tiro-beisbol.jpg" },
+  "photo-stand": { image: "/photos/photo-collage.jpg", es: "Soluciones fotográficas interactivas: estaciones con branding para crear recuerdos únicos y compartirlos al instante.", en: "Interactive photo solutions: branded stations to create unique keepsakes and share them instantly." },
+  "photo-sketch": { image: "/photos/photo-collage.jpg", es: "Ilustraciones personalizadas en tiempo real para crear recuerdos únicos para tus invitados.", en: "Personalized real-time illustrations that create unique keepsakes for your guests." },
+  "casino-night": { image: "/photos/casino.jpg", es: "La emoción de Las Vegas con mesas profesionales y billetes personalizados.", en: "The thrill of Las Vegas with professional tables and custom play money." },
+  "team-building": { image: "/photos/team-building.jpg", es: "Programas de integración corporativa diseñados para fortalecer el equipo.", en: "Corporate integration programs designed to strengthen the team." },
+  "tv-shows": { image: "/photos/tv-show.jpeg", es: "Concursos dinámicos inspirados en formatos famosos de televisión.", en: "Dynamic contests inspired by famous TV formats." },
+  "family-feud": { image: "/photos/tv-show.jpeg" },
+  "juegos-gigantes": { image: "/photos/juegos-gigantes.jpg", es: "Los juegos de mesa de siempre, ahora a una escala impresionante.", en: "The classic board games, now at an impressive scale." },
+  "kermesses": { image: "/photos/dados-locos.jpg", es: "La magia de la feria tradicional con puestos de juegos y snacks.", en: "The magic of the traditional fair with game stalls and snacks." },
+  "eventos-tematicos": { image: "/photos/james-bond.png", es: "Conceptualización y producción total de fiestas con temas exclusivos.", en: "Full concept and production of parties with exclusive themes." },
+  "eventos-virtuales": { image: "/photos/loteria-virtual.jpg", es: "Dinámicas interactivas 100% online para integrar equipos remotos.", en: "100% online interactive activities to bring remote teams together." },
+  "juegos-inflables": { image: "/photos/tiro-beisbol.jpg", es: "Diversión masiva y segura con un amplio catálogo de inflables temáticos.", en: "Safe, large-scale fun with a wide catalog of themed inflatables." },
+  "shows-y-performance": { image: "/photos/stomp.png", es: "Artistas de alto nivel y espectáculos visuales impactantes.", en: "Top-level artists and striking visual shows." },
+  "mesas-de-juego": { image: "/photos/futbolito.jpg", es: "Diversión interactiva con arcades, simuladores y juegos tradicionales.", en: "Interactive fun with arcades, simulators and traditional games." },
+  "audio-profesional": { image: "/photos/audio-video.jpg", es: "Producción técnica de alta gama para un impacto sensorial completo.", en: "High-end technical production for a full sensory impact." },
+  "escenografia": { image: "/photos/stands.jpg", es: "Diseño y construcción de espacios que proyectan la esencia de tu marca.", en: "Design and construction of spaces that project the essence of your brand." },
+  "produccion-audiovisual": { image: "/photos/stomp.png" },
+};
+
 const services: Service[] = [];
 for (const cat of categories) {
   const list = rows[cat.id] ?? [];
   list.forEach(([slug, es, en], i) => {
     const sibs = list.filter((r) => r[0] !== slug).slice(0, 3);
+    const o = overrides[slug] ?? {};
     services.push({
       id: `svc-${slug}`,
       categoryId: cat.id,
       slug,
       title: l(es, en),
       summary: l(
-        `${es} para tu evento, adaptado a tu marca y a tus objetivos.`,
-        `${en} for your event, adapted to your brand and goals.`,
+        o.es ?? `${es} para tu evento, adaptado a tu marca y a tus objetivos.`,
+        o.en ?? `${en} for your event, adapted to your brand and goals.`,
       ),
       description: l(
         `${es} de Producciones YL: una experiencia pensada para generar participación y recuerdo en tu evento. La adaptamos a tu marca, a tu espacio y al objetivo de tu activación. Cuéntanos tu idea y te preparamos una propuesta a la medida.`,
         `${en} by Producciones YL: an experience designed to drive participation and memories at your event. We adapt it to your brand, your venue and the goal of your activation. Tell us your idea and we will prepare a tailored proposal.`,
       ),
-      image: cat.image,
-      gallery: [],
+      image: o.image ?? cat.image,
+      gallery: o.gallery ?? [],
       features: featuresByCat[cat.id],
       customization: customByCat(cat.id),
       requirements: l(
@@ -363,13 +393,14 @@ export const seedDoc: SiteDoc = {
   settings: {
     brand: { name: "Producciones YL", logo: "" },
     contact: {
-      whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "",
-      email: "",
-      phone: "",
+      whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? "526648365290",
+      email: "produccionesyl@gmail.com",
+      phone: "+52 664 836 5290",
+      phone2: "+1 858 740 4047",
       address: l("", ""),
       hours: l("", ""),
     },
-    social: { instagram: "", facebook: "", tiktok: "", youtube: "", linkedin: "" },
+    social: { instagram: "https://www.instagram.com/produccionesyl/", facebook: "https://www.facebook.com/produccionesyl/", tiktok: "", youtube: "", linkedin: "" },
     theme: {
       accent: "#7c5cff",
       accent2: "#3b82f6",
@@ -392,10 +423,10 @@ export const seedDoc: SiteDoc = {
     ctaPrimary: l("Explora experiencias", "Explore experiences"),
     ctaSecondary: l("Cotiza tu evento", "Quote your event"),
     slides: [
-      { id: "s1", image: "/placeholders/hero-futbol.jpg", label: l("Fútbol interactivo", "Interactive soccer") },
-      { id: "s2", image: "/placeholders/touch.jpg", label: l("Tótems touch", "Touch totems") },
-      { id: "s3", image: "/placeholders/simuladores.jpg", label: l("Simuladores de carreras", "Racing simulators") },
-      { id: "s4", image: "/placeholders/digital.jpg", label: l("Paredes interactivas y experiencias digitales", "Interactive walls & digital experiences") },
+      { id: "s1", image: "/photos/hero-people.png", label: l("Experiencias interactivas", "Interactive experiences") },
+      { id: "s2", image: "/photos/dj-booth-touch.png", label: l("Tecnología táctil", "Touch technology") },
+      { id: "s3", image: "/photos/tv-show.jpeg", label: l("TV Shows y dinámicas", "TV shows & game formats") },
+      { id: "s4", image: "/photos/team-building.jpg", label: l("Team building", "Team building") },
     ],
   },
   pillars: [
@@ -420,7 +451,26 @@ export const seedDoc: SiteDoc = {
     title2: l("ENTERTAINMENT.", "ENTERTAINMENT."),
     subtitle: l("Interactive Experiences & Event Technology", "Interactive Experiences & Event Technology"),
     video: "",
-    poster: "/placeholders/production.jpg",
+    poster: "/photos/stands.jpg",
+  },
+  about: {
+    eyebrow: l("NUESTRA HISTORIA", "OUR STORY"),
+    title: l("Más de 35 años creando experiencias", "Over 35 years creating experiences"),
+    paragraphs: [
+      l(
+        "En Producciones YL, no solo organizamos eventos; diseñamos momentos que perduran en la memoria. Con más de tres décadas de trayectoria, nos hemos consolidado como líderes en la industria de la producción de eventos en México.",
+        "At Producciones YL we don't just organize events; we design moments that last. With more than three decades of experience, we have become leaders in event production in Mexico.",
+      ),
+      l(
+        "Nuestra filosofía se basa en la excelencia operativa y la innovación constante. Contamos con equipo propio de audio, video, iluminación y una vasta gama de servicios de entretenimiento que nos permiten garantizar el éxito de cada proyecto, desde íntimas reuniones sociales hasta masivas convenciones corporativas.",
+        "Our philosophy is built on operational excellence and constant innovation. We own our audio, video and lighting equipment and offer a wide range of entertainment services, so we can ensure the success of every project, from intimate social gatherings to massive corporate conventions.",
+      ),
+    ],
+    stats: [
+      { id: "st1", value: "35+", label: l("Años de éxito", "Years of success") },
+      { id: "st2", value: "5000+", label: l("Eventos realizados", "Events delivered") },
+    ],
+    image: "/photos/stomp.png",
   },
   categories,
   services,

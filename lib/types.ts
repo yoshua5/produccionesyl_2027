@@ -57,7 +57,7 @@ export type HeroSlide = { id: string; image: string; video?: string; label: L };
 
 export type SiteSettings = {
   brand: { name: string; logo: string };
-  contact: { whatsapp: string; email: string; phone: string; address: L; hours: L };
+  contact: { whatsapp: string; email: string; phone: string; phone2: string; address: L; hours: L };
   social: { instagram: string; facebook: string; tiktok: string; youtube: string; linkedin: string };
   theme: { accent: string; accent2: string; cyan: string; bg: string; fontDisplay: FontId; fontBody: FontId };
   showPrices: boolean;
@@ -80,6 +80,7 @@ export type SiteDoc = {
   pillars: { id: string; icon: string; title: L; text: L }[];
   custom: { title: L; text: L; items: LList; button: L; whatsappButton: L };
   brand: { eyebrow: string; title1: L; title2: L; subtitle: L; video: string; poster: string };
+  about: { eyebrow: L; title: L; paragraphs: L[]; stats: { id: string; value: string; label: L }[]; image: string };
   categories: Category[];
   services: Service[];
   projects: Project[];

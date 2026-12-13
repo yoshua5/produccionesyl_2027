@@ -52,6 +52,7 @@ export default async function SiteLayout({ children, params }: { children: React
   };
   const nav: NavItem[] = [
     { key: "nav.home", href: href(lang, "/") },
+    { key: "nav.about", href: href(lang, "/#nosotros") },
     { key: "nav.interactive", href: catHref("cat-interactive") },
     { key: "nav.touch", href: catHref("cat-touch") },
     { key: "nav.entertainment", href: catHref("cat-entertainment") },

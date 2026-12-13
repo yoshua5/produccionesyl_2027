@@ -24,6 +24,7 @@ export function normalize(raw: Partial<SiteDoc> | null | undefined): SiteDoc {
     hero: { ...seedDoc.hero, ...d.hero },
     custom: { ...seedDoc.custom, ...d.custom },
     brand: { ...seedDoc.brand, ...d.brand },
+    about: { ...seedDoc.about, ...d.about },
     pages: { ...seedDoc.pages, ...d.pages },
     categories: d.categories ?? seedDoc.categories,
     services: d.services ?? seedDoc.services,

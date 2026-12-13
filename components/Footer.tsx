@@ -40,7 +40,7 @@ export function Footer({ doc, lang }: { doc: SiteDoc; lang: Lang }) {
           <ul className="mt-4 space-y-3 text-sm text-white/80">
             <li><a className="inline-flex items-center gap-2 hover:text-white" href={waLink(contact.whatsapp, t("wa.hello"))} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={15} /> WhatsApp</a></li>
             {contact.email && <li><a className="inline-flex items-center gap-2 hover:text-white" href={`mailto:${contact.email}`}><Mail size={15} /> {contact.email}</a></li>}
-            {contact.phone && <li><a className="inline-flex items-center gap-2 hover:text-white" href={`tel:${contact.phone.replace(/\s/g, "")}`}><Phone size={15} /> {contact.phone}</a></li>}
+            {[contact.phone, contact.phone2].filter(Boolean).map((ph) => <li key={ph}><a className="inline-flex items-center gap-2 hover:text-white" href={`tel:${ph.replace(/\s/g, "")}`}><Phone size={15} /> {ph}</a></li>)}
             {tx(contact.address, lang) && <li className="inline-flex items-start gap-2"><MapPin size={15} className="mt-0.5 shrink-0" /> {tx(contact.address, lang)}</li>}
             {tx(contact.hours, lang) && <li className="text-white/60">{tx(contact.hours, lang)}</li>}
           </ul>

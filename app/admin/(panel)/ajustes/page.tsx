@@ -23,7 +23,7 @@ export default function Ajustes() {
       </Card>
       <Card title="Datos de contacto">
         <Text label="WhatsApp (formato internacional, solo números)" placeholder="5215512345678" value={s.contact.whatsapp} onChange={(v) => update((d) => (d.settings.contact.whatsapp = v.replace(/[^\d]/g, "")))} />
-        <div className="grid gap-4 sm:grid-cols-2"><Text label="Correo" type="email" value={s.contact.email} onChange={(v) => update((d) => (d.settings.contact.email = v))} /><Text label="Teléfono" value={s.contact.phone} onChange={(v) => update((d) => (d.settings.contact.phone = v))} /></div>
+        <div className="grid gap-4 sm:grid-cols-2"><Text label="Correo" type="email" value={s.contact.email} onChange={(v) => update((d) => (d.settings.contact.email = v))} /><Text label="Teléfono" value={s.contact.phone} onChange={(v) => update((d) => (d.settings.contact.phone = v))} /><Text label="Teléfono 2 (opcional)" value={s.contact.phone2 ?? ""} onChange={(v) => update((d) => (d.settings.contact.phone2 = v))} /></div>
         <LText label="Dirección" value={s.contact.address} onChange={(v) => update((d) => (d.settings.contact.address = v))} />
         <LText label="Horario" value={s.contact.hours} onChange={(v) => update((d) => (d.settings.contact.hours = v))} />
       </Card>

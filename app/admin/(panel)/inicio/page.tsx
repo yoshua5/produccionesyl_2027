@@ -55,6 +55,21 @@ export default function Inicio() {
         <LText label="Botón (WhatsApp)" value={doc.custom.whatsappButton} onChange={(v) => update((d) => (d.custom.whatsappButton = v))} />
       </Card>
 
+      <Card title="Nosotros">
+        <LText label="Texto superior" value={doc.about.eyebrow} onChange={(v) => update((d) => (d.about.eyebrow = v))} />
+        <LText label="Título" value={doc.about.title} onChange={(v) => update((d) => (d.about.title = v))} />
+        {doc.about.paragraphs.map((p, i) => (
+          <LText key={i} label={`Párrafo ${i + 1}`} area rows={4} value={p} onChange={(v) => update((d) => (d.about.paragraphs[i] = v))} />
+        ))}
+        {doc.about.stats.map((st, i) => (
+          <div key={st.id} className="grid gap-3 sm:grid-cols-[140px_1fr]">
+            <Text label="Cifra" value={st.value} onChange={(v) => update((d) => (d.about.stats[i].value = v))} />
+            <LText label="Etiqueta" value={st.label} onChange={(v) => update((d) => (d.about.stats[i].label = v))} />
+          </div>
+        ))}
+        <Media label="Imagen" value={doc.about.image} onChange={(v) => update((d) => (d.about.image = v))} />
+      </Card>
+
       <Card title="Sección de marca (video)">
         <Text label="Texto superior" value={doc.brand.eyebrow} onChange={(v) => update((d) => (d.brand.eyebrow = v))} />
         <LText label="Título línea 1" value={doc.brand.title1} onChange={(v) => update((d) => (d.brand.title1 = v))} />
